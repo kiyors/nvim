@@ -12,15 +12,15 @@ autocmd("BufEnter", {
 })
 
 -- wrap words "softly" (no carriage return) in mail buffer
-autocmd("Filetype", {
+autocmd("FileType", {
+  group = general,
   pattern = "mail",
   callback = function()
-    vim.opt.textwidth = 0
-    vim.opt.wrapmargin = 0
-    vim.opt.wrap = true
-    vim.opt.linebreak = true
-    vim.opt.columns = 80
-    vim.opt.colorcolumn = "80"
+    vim.opt_local.textwidth = 0
+    vim.opt_local.wrapmargin = 0
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+    vim.opt_local.colorcolumn = "80"
   end,
 })
 
@@ -36,22 +36,15 @@ local project_utils = require("kiyo.utils.project-utils")
 project_utils.setup_commands()
 project_utils.setup_cache_invalidation()
 
--- auto close brackets
--- this
-autocmd("FileType", { pattern = "man", command = [[nnoremap <buffer><silent> q :quit<CR>]] })
-
--- Enable spell checking for certain file types
-autocmd(
-  { "BufRead", "BufNewFile" },
-  -- { pattern = { "*.txt", "*.md", "*.tex" }, command = [[setlocal spell<cr> setlocal spelllang=en,de<cr>]] }
-  {
-    pattern = { "*.txt", "*.md", "*.tex" },
-    callback = function()
-      vim.opt.spell = true
-      vim.opt.spelllang = "en"
-    end,
-  }
-)
+-- Enable spell checking locally for prose file types
+autocmd({ "BufRead", "BufNewFile" }, {
+  group = general,
+  pattern = { "*.txt", "*.md", "*.tex" },
+  callback = function()
+    vim.opt_local.spell = true
+    vim.opt_local.spelllang = "en"
+  end,
+})
 
 -- close some filetypes with <q>
 autocmd("FileType", {
@@ -238,17 +231,19 @@ local function start_treesitter(buf)
     return
   end
 
-  local lang = vim.treesitter.language.get_lang(ft) or ft
-  local ok = pcall(vim.treesitter.start, buf, lang)
-  if ok then
-    local win = vim.api.nvim_get_current_win()
-    if vim.api.nvim_win_get_buf(win) == buf then
-      vim.wo[win].foldmethod = "expr"
-      vim.wo[win].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+  if not vim.treesitter.highlighter.active[buf] then
+    local lang = vim.treesitter.language.get_lang(ft) or ft
+    local ok = pcall(vim.treesitter.start, buf, lang)
+    if ok then
+      local win = vim.api.nvim_get_current_win()
+      if vim.api.nvim_win_get_buf(win) == buf then
+        vim.wo[win].foldmethod = "expr"
+        vim.wo[win].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+      end
+    elseif ft ~= "" and vim.bo[buf].syntax == "" then
+      -- Fallback to regex syntax highlighting if treesitter parser is unavailable
+      vim.bo[buf].syntax = ft
     end
-  elseif ft ~= "" and vim.bo[buf].syntax == "" then
-    -- Fallback to regex syntax highlighting if treesitter parser is unavailable
-    vim.bo[buf].syntax = ft
   end
 end
 

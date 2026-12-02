@@ -109,27 +109,8 @@ return {
         end
       end
 
-      -- Setup nvim-treesitter (v1.0.0+ API)
-      require("nvim-treesitter").setup({
-        ensure_installed = parsers_to_ensure,
-        auto_install = true,
-        highlight = {
-          enable = true,
-          additional_vim_regex_highlighting = false,
-        },
-        indent = {
-          enable = true,
-        },
-        incremental_selection = {
-          enable = true,
-          keymaps = {
-            init_selection = "<C-space>",
-            node_incremental = "<C-space>",
-            scope_incremental = false,
-            node_decremental = "<bs>",
-          },
-        },
-      })
+      -- Setup nvim-treesitter (main branch; highlighting/folding are started in autocmds.lua)
+      require("nvim-treesitter").setup({})
 
       -- Start treesitter on the current buffer if already open
       local current_buf = vim.api.nvim_get_current_buf()

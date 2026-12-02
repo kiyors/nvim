@@ -21,10 +21,10 @@ return {
       -- Show diagnostic signs in the sign column
       signs = {
         text = {
-          [vim.diagnostic.severity.ERROR] = "󰅚 ",
-          [vim.diagnostic.severity.WARN] = "󰀪 ",
-          [vim.diagnostic.severity.INFO] = "󰋽 ",
-          [vim.diagnostic.severity.HINT] = "󰌶 ",
+          [vim.diagnostic.severity.ERROR] = " ",
+          [vim.diagnostic.severity.WARN] = " ",
+          [vim.diagnostic.severity.INFO] = " ",
+          [vim.diagnostic.severity.HINT] = " ",
         },
         numhl = {
           [vim.diagnostic.severity.ERROR] = "ErrorMsg",
@@ -57,18 +57,14 @@ return {
     })
 
     -- Enable LSP Servers (Native Neovim 0.11+ API)
-    -- This is the safest way to ensure your specific servers are loaded.
     -- Note: rust_analyzer is EXCLUDED because it's handled by rustaceanvim.
     vim.lsp.enable({
       "ts_ls",
       "html",
       "cssls",
-      "biome",
-      "oxfmt",
-      "oxlint",
+      -- oxfmt/oxlint/eslint are managed per-project by conform.lua and nvim-lint.lua
       "tailwindcss",
       "emmet_language_server",
-      "eslint",
       "lua_ls",
       "astro",
       "pyright",
@@ -83,11 +79,10 @@ return {
       "dockerls",
       "docker_compose_language_service",
       "terraformls",
-      "opentofu_ls", -- Correct name for OpenTofu
+      -- "opentofu_ls", -- Enable instead of terraformls for OpenTofu-only projects
       "elmls",
       "harper_ls",
       "markdown_oxide",
-      "phpactor",
       "laravel_ls",
       "kotlin_language_server",
     })
@@ -127,7 +122,6 @@ return {
         map("gs", vim.lsp.buf.signature_help, "Signature Documentation")
         map("gD", vim.lsp.buf.declaration, "Goto Declaration")
         map("gi", vim.lsp.buf.implementation, "Goto Implementation")
-        map("<leader>gt", vim.lsp.buf.type_definition, "Goto Type Definition")
         map("[d", function()
           vim.diagnostic.jump({ count = -1 })
         end, "Prev Diagnostic")
@@ -143,6 +137,7 @@ return {
 
         local wk = require("which-key")
         wk.add({
+          buffer = event.buf,
           { "<leader>la", vim.lsp.buf.code_action, desc = "Code Action", mode = { "n", "v" } },
           {
             "<leader>ls",
@@ -174,15 +169,13 @@ return {
           },
         })
 
-        local function client_supports_method(client, method, bufnr)
+        local function client_supports_method(c, method, bufnr)
           if vim.fn.has("nvim-0.11") == 1 then
-            return client:supports_method(method, bufnr)
+            return c:supports_method(method, bufnr)
           else
-            return client.supports_method(method, { bufnr = bufnr })
+            return c.supports_method(method, { bufnr = bufnr })
           end
         end
-
-        local client = vim.lsp.get_client_by_id(event.data.client_id)
 
         -- Disable semantic tokens for tsgo to prevent it from overriding treesitter highlighting
         if client and client.name == "tsgo" then

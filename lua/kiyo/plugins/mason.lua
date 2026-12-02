@@ -17,15 +17,13 @@ return {
       "typescript-language-server",
       "deno",
       "intelephense", -- PHP LSP
-      "python-lsp-server", -- Python LSP
+      "pyright", -- Python LSP
       "tailwindcss-language-server", -- Tailwind CSS LSP
       "html-lsp", -- HTML LSP
       "css-lsp", -- CSS LSP
       "json-lsp",
       "eslint-lsp",
       "vue-language-server", -- Vue LSP
-      "biome",
-      "docker-language-server",
       "dockerfile-language-server",
       "docker-compose-language-service",
       "yaml-language-server",
@@ -51,8 +49,6 @@ return {
       "golangci-lint",
       "eslint_d",
       "oxlint",
-      "luacheck", -- Lua linting
-      "tflint",
       "ruff",
 
       -- Additional useful tools
@@ -60,7 +56,6 @@ return {
       "shfmt", -- Shell formatter
       "shellcheck", -- Shell linter
       "emmet-language-server",
-      "emmet-ls",
       "elm-format",
       "elm-language-server",
       "harper-ls",

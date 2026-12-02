@@ -1,9 +1,22 @@
 return {
   {
     "echasnovski/mini.icons",
-    enabled = true,
-    opts = {},
     lazy = true,
+    opts = {
+      file = {
+        [".env.local"] = { glyph = "", hl = "MiniIconsBlue" },
+        [".envrc"] = { glyph = "", hl = "MiniIconsYellow" },
+        [".env.example"] = { glyph = "", hl = "MiniIconsYellow" },
+        [".env.development"] = { glyph = "", hl = "MiniIconsGreen" },
+        [".env.production"] = { glyph = "", hl = "MiniIconsRed" },
+      },
+    },
+    init = function()
+      package.preload["nvim-web-devicons"] = function()
+        require("mini.icons").mock_nvim_web_devicons()
+        return package.loaded["nvim-web-devicons"]
+      end
+    end,
   },
   {
     "echasnovski/mini.ai",

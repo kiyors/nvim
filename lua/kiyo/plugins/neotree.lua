@@ -4,7 +4,7 @@ return {
   dependencies = {
     "nvim-lua/plenary.nvim",
     "MunifTanjim/nui.nvim",
-    "nvim-tree/nvim-web-devicons", -- optional, but recommended
+    "echasnovski/mini.icons",
     "kiyors/neotree-file-nesting-config",
   },
   ---@module 'neo-tree'
@@ -100,7 +100,7 @@ return {
       git_status = {
         symbols = {
           unstaged = "󰄱",
-          staged = "󰱒",
+          staged = "",
         },
       },
     },

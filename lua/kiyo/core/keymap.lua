@@ -10,28 +10,13 @@ keymap("i", "jk", "<ESC>", "Exit insert mode")
 
 -- Save / Quit
 keymap("n", "<leader>w", "<cmd>w<CR>", "Save file")
-keymap("n", "<leader>ss", "<cmd>w<CR>", "Save file")
 keymap("n", "<leader>wq", "<cmd>wq<CR>", "Save and quit")
 keymap("n", "<leader>wqa", "<cmd>wqa<CR>", "Save all and quit")
 keymap("n", "<leader>q", "<cmd>q<CR>", "Quit current")
 keymap("n", "<leader>qq", "<cmd>qa<CR>", "Quit all")
 
 -- Clear search
-keymap("n", "<Esc>", ":nohlsearch<CR>", "Clear highlights")
-keymap("n", "<leader>nh", ":nohl<CR>", "Clear highlights")
-
--- Trim whitespace
-keymap("n", "<leader>cw", function()
-  local ok, trailspace = pcall(require, "mini.trailspace")
-  if ok then
-    trailspace.trim()
-    trailspace.trim_last_lines()
-  else
-    local view = vim.fn.winsaveview()
-    vim.cmd([[keeppatterns %s/\s\+$//e]])
-    vim.fn.winrestview(view)
-  end
-end, "Erase Whitespace")
+keymap("n", "<Esc>", "<cmd>nohlsearch<CR>", "Clear highlights")
 
 -- Centered scrolling
 keymap("n", "<C-d>", "<C-d>zz", "Scroll down and center")

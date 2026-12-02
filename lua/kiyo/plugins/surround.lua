@@ -42,8 +42,5 @@ return {
 
     -- Whether to disable showing non-error feedback
     silent = false,
-    keys = {
-      { "sr", "", desc = "+surround" },
-    },
   },
 }

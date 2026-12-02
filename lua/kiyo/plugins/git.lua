@@ -61,14 +61,14 @@ return {
 
           vim.keymap.set(
             "n",
-            "]]",
+            "]h",
             require("gitsigns").next_hunk,
             { buffer = bufnr, desc = "Next git hunk" }
           )
 
           vim.keymap.set(
             "n",
-            "[[",
+            "[h",
             require("gitsigns").prev_hunk,
             { buffer = bufnr, desc = "Previous git hunk" }
           )

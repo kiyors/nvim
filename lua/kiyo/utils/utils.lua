@@ -3,17 +3,10 @@ local M = {}
 --- @param icon_name string
 --- @return string
 function M.get_icon(icon_name)
-  local ok_mini, mini_icons = pcall(require, "mini.icons")
-  if ok_mini then
+  local ok, mini_icons = pcall(require, "mini.icons")
+  if ok then
     local icon = mini_icons.get("file", icon_name)
     if icon and icon ~= "" then
-      return icon
-    end
-  end
-  local ok, devicons = pcall(require, "nvim-web-devicons")
-  if ok then
-    local icon = devicons.get_icon(icon_name)
-    if icon then
       return icon
     end
   end

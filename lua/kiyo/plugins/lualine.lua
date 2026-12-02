@@ -148,7 +148,7 @@ return {
         utils.separator(),
         {
           "diagnostics",
-          sources = { "nvim_diagnostic", "coc" },
+          sources = { "nvim_diagnostic" },
           sections = { "error", "warn", "info", "hint" },
           diagnostics_color = {
             error = utils.diagnostic_color_error,
