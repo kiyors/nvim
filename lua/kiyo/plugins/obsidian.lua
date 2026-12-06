@@ -153,7 +153,7 @@ return {
     },
 
     ui = {
-      enable = false, -- Disabled to allow markview.nvim to take over rendering
+      enable = false, -- Disabled to allow markview.nvim to handle in-buffer rendering
     },
     attachments = {
       folder = "public/",

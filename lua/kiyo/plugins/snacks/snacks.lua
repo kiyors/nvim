@@ -46,30 +46,11 @@ return {
     image = {
       enabled = true,
       math = {
-        enabled = false, -- Disable tectonic/latex rendering of $...$ expressions (e.g. pricing in markdown)
+        enabled = false, -- LaTeX math and Mermaid diagrams are rendered natively by leaf
       },
       doc = {
         max_width = 140,
         max_height = 60,
-      },
-      convert = {
-        notify = false,
-        mermaid = function()
-          local theme = vim.o.background == "light" and "neutral" or "dark"
-          local scale = (Snacks.image.terminal.size().scale or 1) * 1.5
-          return {
-            "-i",
-            "{src}",
-            "-o",
-            "{file}",
-            "-b",
-            "transparent",
-            "-t",
-            theme,
-            "-s",
-            tostring(scale),
-          }
-        end,
       },
     },
     gh = { enabled = true },
@@ -286,65 +267,6 @@ return {
     vim.api.nvim_create_autocmd("User", {
       pattern = "VeryLazy",
       callback = function()
-        -- Cross-platform browser resolution for Mermaid CLI (Puppeteer), deferred to VeryLazy
-        if
-          not vim.env.PUPPETEER_EXECUTABLE_PATH
-          or vim.fn.filereadable(vim.env.PUPPETEER_EXECUTABLE_PATH) == 0
-        then
-          local browser = nil
-          for _, bin in ipairs({
-            "google-chrome-stable",
-            "google-chrome",
-            "chromium",
-            "chromium-browser",
-            "brave-browser",
-            "microsoft-edge-stable",
-            "microsoft-edge",
-          }) do
-            local p = vim.fn.exepath(bin)
-            if p ~= "" then
-              browser = p
-              break
-            end
-          end
-
-          if not browser and vim.fn.has("mac") == 1 then
-            for _, p in ipairs({
-              "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-              "/Applications/Chromium.app/Contents/MacOS/Chromium",
-              "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
-              "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
-              vim.fn.expand("~/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
-              vim.fn.expand("~/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"),
-            }) do
-              if vim.fn.executable(p) == 1 then
-                browser = p
-                break
-              end
-            end
-          elseif not browser and vim.fn.has("unix") == 1 then
-            for _, p in ipairs({
-              "/usr/bin/google-chrome-stable",
-              "/usr/bin/google-chrome",
-              "/usr/bin/chromium",
-              "/usr/bin/chromium-browser",
-              "/usr/bin/brave-browser",
-              "/snap/bin/chromium",
-              "/var/lib/flatpak/exports/bin/org.chromium.Chromium",
-              "/var/lib/flatpak/exports/bin/com.google.Chrome",
-            }) do
-              if vim.fn.executable(p) == 1 then
-                browser = p
-                break
-              end
-            end
-          end
-
-          if browser then
-            vim.env.PUPPETEER_EXECUTABLE_PATH = browser
-          end
-        end
-
         -- Setup some globals for debugging (lazy-loaded)
         _G.dd = function(...)
           Snacks.debug.inspect(...)

@@ -31,7 +31,7 @@ return {
         { "<leader>L", group = "Laravel" },
         { "<leader>b", group = "Buffer" },
         { "<leader>c", group = "Code" },
-        { "<leader>m", group = "Multicursor" },
+        { "<leader>m", group = "Multicursor / Markdown" },
         { "<leader>t", group = "Tab / Terminal" },
         { "<leader>D", group = "Debugger" },
         { "<leader>s", group = "Search" },

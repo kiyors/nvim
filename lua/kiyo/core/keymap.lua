@@ -151,6 +151,29 @@ keymap(
   "Sesh sessions picker"
 )
 
+-- Leaf Markdown previewer & diff viewer
+keymap("n", "<leader>me", function()
+  require("kiyo.utils.leaf").read_mode()
+end, "Leaf: Toggle full-window reader/edit")
+keymap("n", "<leader>ma", function()
+  require("kiyo.utils.leaf").toggle_auto_reader()
+end, "Leaf: Toggle auto-reader on .md")
+keymap("n", "<leader>mp", function()
+  require("kiyo.utils.leaf").preview()
+end, "Leaf: Toggle native live preview")
+keymap("n", "<leader>mi", function()
+  require("kiyo.utils.leaf").toggle_inline()
+end, "Leaf: Toggle inline Mermaid/LaTeX")
+keymap("n", "<leader>mL", function()
+  require("kiyo.utils.leaf").tui()
+end, "Leaf: Open interactive TUI")
+keymap("n", "<leader>mf", function()
+  require("kiyo.utils.leaf").picker()
+end, "Leaf: Fuzzy Markdown picker")
+keymap("n", "<leader>gD", function()
+  require("kiyo.utils.leaf").diff()
+end, "Leaf: Git diff viewer")
+
 -- Disable MiddleMouse click to prevent accidental pasting
 local modes = { "n", "i", "v" }
 for _, mode in ipairs(modes) do

@@ -1,6 +1,6 @@
 return {
   "OXY2DEV/markview.nvim",
-  ft = { "markdown", "codecompanion" },
+  ft = { "markdown", "mdx", "codecompanion" },
   dependencies = {
     "nvim-treesitter/nvim-treesitter",
   },
@@ -8,8 +8,7 @@ return {
     preview = {
       modes = { "n", "i", "no", "c" },
       hybrid_modes = { "i" },
-      -- This stops the document from jumping around when you enter insert mode.
-      -- It keeps everything else rendered and only shows raw text for the block you are editing.
+      -- Keep everything rendered except the block currently being edited in insert mode.
       callbacks = {
         on_enable = function(_, win)
           vim.wo[win].conceallevel = 2
@@ -18,7 +17,7 @@ return {
       },
     },
     latex = {
-      enable = false, -- Disable LaTeX math rendering to prevent currency signs ($0.0018) from triggering phantom math spans
+      enable = false, -- Prevent currency signs ($0.0018) from triggering phantom math spans
     },
     markdown_inline = {
       checkboxes = {

@@ -61,7 +61,7 @@ if vim.fn.isdirectory(mason_bin) == 1 then
 end
 
 -- Tools that ship inside Home Manager's Neovim wrapper (imagemagick,
--- ghostscript, …) are placed on PATH by the `home.editor.neovim` module
+-- ripgrep, …) are placed on PATH by the `home.editor.neovim` module
 -- through `sessionVariables`, so they are found whether Neovim was started
 -- from the wrapped profile binary or from a system one.
 --

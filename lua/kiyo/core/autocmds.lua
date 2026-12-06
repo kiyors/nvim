@@ -36,6 +36,8 @@ local project_utils = require("kiyo.utils.project-utils")
 project_utils.setup_commands()
 project_utils.setup_cache_invalidation()
 
+require("kiyo.utils.leaf").setup()
+
 -- Enable spell checking locally for prose file types
 autocmd({ "BufRead", "BufNewFile" }, {
   group = general,
