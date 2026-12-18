@@ -53,7 +53,6 @@ return {
         "rust",
         "wgsl",
         "ron",
-        "diff",
         "terraform",
         "hcl",
         "nu",
@@ -111,18 +110,6 @@ return {
 
       -- Setup nvim-treesitter (main branch; highlighting/folding are started in autocmds.lua)
       require("nvim-treesitter").setup({})
-
-      -- Start treesitter on the current buffer if already open
-      local current_buf = vim.api.nvim_get_current_buf()
-      if vim.api.nvim_buf_is_valid(current_buf) and vim.bo[current_buf].filetype ~= "" then
-        local lang = vim.treesitter.language.get_lang(vim.bo[current_buf].filetype)
-          or vim.bo[current_buf].filetype
-        local started = pcall(vim.treesitter.start, current_buf, lang)
-        if started then
-          vim.wo.foldmethod = "expr"
-          vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
-        end
-      end
     end,
   },
 

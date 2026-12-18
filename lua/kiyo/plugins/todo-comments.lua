@@ -94,7 +94,7 @@ return {
             parser:parse()
           end
         end)
-        local captures = vim.treesitter.get_captures_at_pos(buf, row, col)
+        local captures = vim.treesitter.get_captures(buf, { row, col })
         for _, c in ipairs(captures) do
           if c.capture and c.capture:find("^comment") then
             return true

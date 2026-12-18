@@ -39,13 +39,15 @@ project_utils.setup_cache_invalidation()
 require("kiyo.utils.leaf").setup()
 
 -- Enable spell checking locally for prose file types
-autocmd({ "BufRead", "BufNewFile" }, {
+autocmd("FileType", {
   group = general,
-  pattern = { "*.txt", "*.md", "*.tex" },
+  pattern = { "gitcommit", "markdown", "NeogitCommitMessage", "text", "tex", "plaintex" },
   callback = function()
+    vim.opt_local.wrap = true
     vim.opt_local.spell = true
     vim.opt_local.spelllang = "en"
   end,
+  desc = "Wrap and spell for prose buffers",
 })
 
 -- close some filetypes with <q>
@@ -66,6 +68,7 @@ autocmd("FileType", {
     "neotest-summary",
     "netrw",
     "notify",
+    "nvim-undotree",
     "oil",
     "qf",
     "query",
@@ -138,23 +141,6 @@ autocmd("BufWritePre", {
   desc = "Auto-create directories",
 })
 
-autocmd("CmdWinEnter", {
-  group = general,
-  callback = function()
-    vim.cmd("quit")
-  end,
-  desc = "Prevent accidental command-line window",
-})
-
-autocmd("BufWinEnter", {
-  group = general,
-  pattern = "*",
-  callback = function()
-    vim.cmd("checktime")
-  end,
-  desc = "Check if file changed on disk",
-})
-
 local function update_title()
   local dirname = vim.fn.getcwd():match("([^/]+)$")
   if dirname then
@@ -169,22 +155,12 @@ autocmd("DirChanged", {
   desc = "Update titlestring on directory change",
 })
 
-autocmd("TextYankPost", {
+autocmd({ "TextYankPost", "TextPutPost" }, {
   group = general,
   callback = function()
-    vim.hl.on_yank({ higroup = "Visual", timeout = 40 })
+    vim.hl.hl_op({ higroup = "Visual", timeout = 40 })
   end,
-  desc = "Highlight yanked text",
-})
-
-autocmd("FileType", {
-  group = general,
-  pattern = { "gitcommit", "markdown", "NeogitCommitMessage" },
-  callback = function()
-    vim.opt_local.wrap = true
-    vim.opt_local.spell = true
-  end,
-  desc = "Wrap and spell for prose buffers",
+  desc = "Highlight yanked and put text",
 })
 
 -- Ensure filetype detection runs if skipped by eventignore or picker window transitions
@@ -224,7 +200,9 @@ local function start_treesitter(buf)
     ft == ""
     or ft == "help"
     or ft == "checkhealth"
+    or ft == "directory"
     or ft == "lazy"
+    or ft == "nvim-undotree"
     or ft == "snacks_dashboard"
     or ft == "snacks_notif"
     or ft == "snacks_picker_input"
@@ -240,7 +218,7 @@ local function start_treesitter(buf)
       local win = vim.api.nvim_get_current_win()
       if vim.api.nvim_win_get_buf(win) == buf then
         vim.wo[win].foldmethod = "expr"
-        vim.wo[win].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+        vim.wo[win].foldexpr = vim.treesitter.foldexpr
       end
     elseif ft ~= "" and vim.bo[buf].syntax == "" then
       -- Fallback to regex syntax highlighting if treesitter parser is unavailable

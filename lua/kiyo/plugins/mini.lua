@@ -63,32 +63,6 @@ return {
     config = function()
       local MiniFiles = require("mini.files")
 
-      -- Scrub vim.NIL from LSP fileOperations filter schemes to prevent crash during file sync
-      local sanitize_lsp_file_operations = function()
-        for _, client in ipairs(vim.lsp.get_clients()) do
-          local file_ops = vim.tbl_get(client, "server_capabilities", "workspace", "fileOperations")
-          if type(file_ops) == "table" then
-            for _, op in pairs(file_ops) do
-              if type(op) == "table" and type(op.filters) == "table" then
-                for _, filter in ipairs(op.filters) do
-                  if
-                    filter.scheme == vim.NIL
-                    or (filter.scheme ~= nil and type(filter.scheme) ~= "string")
-                  then
-                    filter.scheme = nil
-                  end
-                end
-              end
-            end
-          end
-        end
-      end
-
-      vim.api.nvim_create_autocmd("User", {
-        pattern = "MiniFilesExplorerOpen",
-        callback = sanitize_lsp_file_operations,
-      })
-
       -- Buffer-local mappings for mini.files
       local show_dotfiles = true
       local filter_show = function(_)

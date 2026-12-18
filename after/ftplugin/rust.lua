@@ -31,6 +31,6 @@ vim.keymap.set("n", "<leader>em", function()
 end, { silent = true, buffer = bufnr, desc = "Expand Macro Recursively" })
 
 -- Fly Check (Run clippy manually if needed)
-vim.keymap.set("n", "<leader>cf", function()
+vim.keymap.set("n", "<leader>cF", function()
   vim.cmd.RustLsp("flyCheck")
 end, { silent = true, buffer = bufnr, desc = "Rust FlyCheck" })

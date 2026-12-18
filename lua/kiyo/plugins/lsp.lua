@@ -169,14 +169,6 @@ return {
           },
         })
 
-        local function client_supports_method(c, method, bufnr)
-          if vim.fn.has("nvim-0.11") == 1 then
-            return c:supports_method(method, bufnr)
-          else
-            return c.supports_method(method, { bufnr = bufnr })
-          end
-        end
-
         -- Disable semantic tokens for tsgo to prevent it from overriding treesitter highlighting
         if client and client.name == "tsgo" then
           client.server_capabilities.semanticTokensProvider = nil
@@ -184,8 +176,7 @@ return {
 
         if
           client
-          and client_supports_method(
-            client,
+          and client:supports_method(
             vim.lsp.protocol.Methods.textDocument_documentHighlight,
             event.buf
           )
@@ -215,11 +206,7 @@ return {
 
         if
           client
-          and client_supports_method(
-            client,
-            vim.lsp.protocol.Methods.textDocument_inlayHint,
-            event.buf
-          )
+          and client:supports_method(vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf)
         then
           -- Enable inlay hints initially
           vim.lsp.inlay_hint.enable(true, { bufnr = event.buf })
@@ -228,6 +215,27 @@ return {
             local current = vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf })
             vim.lsp.inlay_hint.enable(not current, { bufnr = event.buf })
           end, "[T]oggle Inlay [H]ints")
+        end
+
+        if
+          client
+          and client:supports_method(
+            vim.lsp.protocol.Methods.textDocument_linkedEditingRange,
+            event.buf
+          )
+        then
+          vim.lsp.linked_editing_range.enable(true, { bufnr = event.buf })
+        end
+
+        if
+          client
+          and client:supports_method(vim.lsp.protocol.Methods.textDocument_foldingRange, event.buf)
+        then
+          for _, win in ipairs(vim.fn.win_findbuf(event.buf)) do
+            vim.wo[win][0].foldmethod = "expr"
+            vim.wo[win][0].foldexpr = vim.lsp.foldexpr
+            vim.wo[win][0].foldtext = vim.lsp.foldtext
+          end
         end
       end,
     })
