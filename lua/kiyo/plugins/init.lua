@@ -1,3 +1,18 @@
+local function navigate(tmux_cmd, vim_dir, rex_dir)
+  if vim.env.TMUX ~= nil and vim.env.TMUX ~= "" then
+    vim.cmd(tmux_cmd)
+    return
+  end
+  local prev = vim.api.nvim_get_current_win()
+  vim.cmd.wincmd(vim_dir)
+  if vim.api.nvim_get_current_win() == prev and vim.env.REX_BLOCK ~= nil and vim.env.REX_BLOCK ~= "" then
+    local rex_bin = (vim.env.REX_BIN_DIR and vim.env.REX_BIN_DIR ~= "") and (vim.env.REX_BIN_DIR .. "/rex") or "rex"
+    if vim.fn.executable(rex_bin) == 1 then
+      vim.system({ rex_bin, "focus", rex_dir }, { detach = true })
+    end
+  end
+end
+
 return {
   -- ui components
   { "MunifTanjim/nui.nvim", lazy = true },
@@ -15,9 +30,9 @@ return {
       "TmuxNavigatorProcessList",
     },
     keys = {
-      { "<c-h>", "<cmd><C-U>TmuxNavigateLeft<cr>" },
-      { "<c-j>", "<cmd><C-U>TmuxNavigateDown<cr>" },
-      { "<c-k>", "<cmd><C-U>TmuxNavigateUp<cr>" },
+      { "<c-h>", function() navigate("TmuxNavigateLeft", "h", "left") end, desc = "Navigate left" },
+      { "<c-j>", function() navigate("TmuxNavigateDown", "j", "down") end, desc = "Navigate down" },
+      { "<c-k>", function() navigate("TmuxNavigateUp", "k", "up") end, desc = "Navigate up" },
       {
         "<c-l>",
         function()
@@ -25,12 +40,12 @@ return {
           if #vim.api.nvim_buf_get_extmarks(0, mc_ns, 0, -1, { limit = 1 }) > 0 then
             vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
           else
-            vim.cmd.TmuxNavigateRight()
+            navigate("TmuxNavigateRight", "l", "right")
           end
         end,
         desc = "Clear multicursors or navigate right",
       },
-      { "<c-\\>", "<cmd><C-U>TmuxNavigatePrevious<cr>" },
+      { "<c-\\>", "<cmd>TmuxNavigatePrevious<cr>" },
     },
   },
   -- search/replace in multiple files
